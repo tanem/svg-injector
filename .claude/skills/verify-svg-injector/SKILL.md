@@ -35,7 +35,43 @@ This stays in the foreground, so run it in the background and wait for the `Serv
 - **`make-ajax-request.ts` or `load-svg.ts`**: also the run in `test/manual/README.md`, which covers response headers and `file://` loads that nothing here does.
 - **One example**: the result for that example, what its screenshot shows, and the CodeSandbox check below.
 - **Every example, or their dependencies**: a full run, and the CodeSandbox check below for at least one.
-- **Docs, or the library suite only**: nothing from here.
+- **Docs, or the library suite only**: no run, just the line below saying that nothing visible changed.
+
+Then show what changed on screen:
+
+- **A visible change**: before and after screenshots of only the views that changed, side by side.
+- **Movement, such as an animation or a loading state**: a short video, only when a still image cannot show it.
+- **Nothing visible changed**: no images, just one line saying so.
+
+An attached file is public when the repository is, so show only this repository's own examples. Never commit one. Save them outside the repository, in `<media>` below.
+
+Commit your work, run `git switch --detach "$(git merge-base origin/master HEAD)"`, and serve the example as above and save `before.png`. Then `git switch -`, serve it again and save `after.png`.
+
+Show only what changed, or it will be too small to see in the table: use a small window, or give `screenshot` a selector to crop to one element, as here for `eval-scripts`:
+
+```
+npx --no-install playwright cli open <url>
+npx --no-install playwright cli resize 500 600
+npx --no-install playwright cli click "text=Inject both again"
+npx --no-install playwright cli screenshot .cases --filename=<media>/after.png
+npx --no-install playwright cli close
+```
+
+Most examples only inject an image, so a video is rarely needed. To record one, run `video-start <media>/after.webm --size 500x600` before the clicks and `video-stop` after them, in a window at least 500 wide.
+
+Put this in the description, `<media>/body.md`. A video goes below the table as `![Recording](./after.webm)`, with a blank line above it, which makes it a player, and needs its own `--attach`:
+
+```markdown
+| Before | After |
+| --- | --- |
+| ![Blue circle](./before.png) | ![Red circle](./after.png) |
+```
+
+Attach the files with `gh` 2.103 or later, which replaces those paths, then check them on the PR page. `gh pr edit <number>` takes the same `--body-file` and `--attach`. If you cannot attach them, say so in the PR and ask a person to add them.
+
+```
+gh pr create --title "<title>" --label <label> --body-file <media>/body.md --attach <media>/before.png --attach <media>/after.png
+```
 
 ## CodeSandbox
 
