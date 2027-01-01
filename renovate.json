@@ -9,10 +9,12 @@
     ":automergeAll",
     ":label(internal)",
     ":dependencyDashboard",
-    ":enableVulnerabilityAlerts"
+    ":enableVulnerabilityAlerts",
+    "helpers:pinGitHubActionDigests"
   ],
   "ignorePaths": ["**/node_modules/**", "**/examples/**"],
   "lockFileMaintenance": {
+    "description": "Renovate can't check the age of a full refresh, so a value here leaves the PR pending forever. npm enforces min-release-age from .npmrc instead.",
     "enabled": true,
     "minimumReleaseAge": null
   },
@@ -45,5 +47,9 @@
       ]
     }
   ],
-  "semanticCommits": "disabled"
+  "semanticCommits": "disabled",
+  "toolSettings": {
+    "description": "Let security updates past min-release-age in .npmrc, which would otherwise block a fix less than three days old.",
+    "minimumReleaseAgeExcludeSecurityUpdates": true
+  }
 }
