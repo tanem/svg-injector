@@ -79,7 +79,7 @@ Pin `devDependencies` to exact versions. The package ships zero runtime dependen
 
 ## Examples
 
-Renovate skips `examples/**`, so their dependencies are updated by hand.
+The examples open on CodeSandbox, so their `vite` version tracks the `vite` template in the official [sandbox-templates](https://github.com/codesandbox/sandbox-templates/tree/main): never bump it past the template. Renovate skips `examples/**`, so updates are by hand: do every example in one commit and check at least one still opens on CodeSandbox.
 
 Adding, renaming or removing an example means editing `examples` in `test/examples.test.ts`. `npm run verify` needs an example to depend on `@tanem/svg-injector` `"latest"` and to have an `npm run build`. It serves the result with `vite preview`, unless `scripts/serve-example.mjs` names another server.
 

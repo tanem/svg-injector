@@ -342,15 +342,11 @@ for (const name of fs.readdirSync(preparedDir)) {
   if (!example) {
     continue
   }
-  test.describe(() => {
-    // In turn, because Vite serves a folder from one process at a time.
-    test.describe.configure({ mode: 'default' })
-    testExample(name, example)
-    if (example.withMissing) {
-      testExample(
-        `${name} without ${example.withMissing.file}`,
-        checkMissing(example.withMissing),
-      )
-    }
-  })
+  testExample(name, example)
+  if (example.withMissing) {
+    testExample(
+      `${name} without ${example.withMissing.file}`,
+      checkMissing(example.withMissing),
+    )
+  }
 }
