@@ -78,7 +78,7 @@ test.describe('no extension', () => {
     const expectedError =
       browserName === 'webkit' ? null : 'Content type not found'
     expect(result.afterEachCalls).toHaveLength(1)
-    expect(result.afterEachCalls[0]!.error ?? null).toBe(expectedError)
+    expect(result.afterEachCalls[0]!.error).toBe(expectedError)
     if (browserName !== 'webkit') {
       expect(result.afterEachCalls[0]!.svg).toBe(null)
     }
