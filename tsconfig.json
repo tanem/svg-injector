@@ -1,7 +1,13 @@
 {
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
+    "allowJs": true,
     "types": ["@playwright/test", "node"]
   },
-  "include": ["src", "test", "tsdown.config.mts"]
+  "include": [
+    "playwright.examples.config.ts",
+    "src",
+    "test",
+    "tsdown.config.mts"
+  ]
 }

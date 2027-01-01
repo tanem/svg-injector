@@ -7,8 +7,8 @@ export default tseslint.config(
       '**/coverage/',
       '**/dist/',
       '**/playwright-report/',
-      '**/playwright-report-examples/',
       '**/test-results/',
+      'verify-results/',
       // Git-excluded scratch area, and outside every tsconfig, so the
       // type-aware rules cannot parse it. Absent for anyone else.
       'roadmap/',
@@ -56,9 +56,8 @@ export default tseslint.config(
     },
   },
   {
-    files: ['scripts/**/*.js', 'examples/**/*.{js,ts}'],
+    files: ['scripts/**/*.mjs', 'examples/**/*.{js,ts}'],
     rules: {
-      '@typescript-eslint/no-require-imports': 'off',
       'no-console': 'off',
     },
   },

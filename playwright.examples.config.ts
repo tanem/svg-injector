@@ -1,38 +1,23 @@
 import { defineConfig } from '@playwright/test'
 
-const examplesReportFolder = 'playwright-report-examples'
-
 export default defineConfig({
+  forbidOnly: Boolean(process.env.CI),
+  fullyParallel: true,
+  outputDir: 'verify-results/traces',
+  reporter: [
+    ['list'],
+    ['html', { open: 'never', outputFolder: 'verify-results/report' }],
+  ],
   testDir: './test',
   testMatch: 'examples.test.ts',
-  fullyParallel: true,
-  retries: process.env.CI ? 1 : 0,
-  workers: process.env.CI ? 2 : undefined,
-  timeout: 30_000,
-  expect: {
-    timeout: 5_000,
-  },
-  // A separate folder from the main suite's report: both suites run in the
-  // same CI job, and the default folder would leave only the last one.
-  reporter: process.env.CI
-    ? [['dot'], ['html', { open: 'never', outputFolder: examplesReportFolder }]]
-    : [
-        ['list'],
-        ['html', { open: 'never', outputFolder: examplesReportFolder }],
-      ],
   use: {
-    baseURL: 'http://localhost:4567',
+    // Shorter than the test timeout, which would close the page before the
+    // failure could be described.
+    actionTimeout: 10_000,
+    browserName: 'chromium',
+    navigationTimeout: 10_000,
     trace: 'retain-on-failure',
   },
-  projects: [
-    {
-      name: 'chromium',
-      use: { browserName: 'chromium' },
-    },
-  ],
-  webServer: {
-    command: 'npx serve examples -l 4567 --no-clipboard',
-    port: 4567,
-    reuseExistingServer: !process.env.CI,
-  },
+  // Each worker runs a browser and an example's server.
+  workers: 4,
 })

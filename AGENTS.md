@@ -40,7 +40,7 @@ The consumer-facing ones are in `examples/sprite-usage/README.md`, `examples/dat
 
 ## Build & test
 
-`npm run test:playwright` is the development loop, run against a current `npm run build`: the suite loads the built IIFE bundle, so an unbuilt source change is not under test. `npm test` is the full gate, and also builds and verifies every example; `npm run test:examples` is the shorter loop for a change confined to `examples/`.
+`npm run test:playwright` is the development loop, run against a current `npm run build`: the suite loads the built IIFE bundle, so an unbuilt source change is not under test. `npm test` is the full gate for the library, and does not open the examples. Before opening a PR that touches `src/`, `examples/`, dependencies or the build, follow `.claude/skills/verify-svg-injector/SKILL.md`, which checks the packed build through them in a real browser.
 
 Tests never reach the network: `test/playwright/test-utils.ts` routes `**/fixtures/**` to `test/fixtures/`. Use the lightest tool that can express the response:
 
@@ -79,9 +79,9 @@ Pin `devDependencies` to exact versions. The package ships zero runtime dependen
 
 ## Examples
 
-Renovate skips `examples/**`, so their dependencies are updated by hand.
+The examples open on CodeSandbox, so their `vite` version tracks the `vite` template in the official [sandbox-templates](https://github.com/codesandbox/sandbox-templates/tree/main): never bump it past the template. Renovate skips `examples/**`, so updates are by hand: do every example in one commit and check at least one still opens on CodeSandbox.
 
-Adding, renaming or removing an example means editing the `examples` array in both `test/examples.test.ts` and `scripts/build-examples.js`. All the harness needs from an example is an `npm run build` that fills `<example>/dist/`.
+Adding, renaming or removing an example means editing `examples` in `test/examples.test.ts`. `npm run verify` needs an example to depend on `@tanem/svg-injector` `"latest"` and to have an `npm run build`. It serves the result with `vite preview`, unless `scripts/serve-example.mjs` names another server.
 
 Any SVG the injector fetches at runtime has to live in `<example>/public/`, because `data-src` is an opaque string to the bundler and nothing links it.
 

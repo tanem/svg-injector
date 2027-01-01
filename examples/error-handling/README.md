@@ -1,6 +1,6 @@
 # Error Handling
 
-Three placeholders, two of which cannot be injected. Both failures come from a real static server rather than a mocked response: `missing.svg` is not in `public/`, and `markup.html` is a valid SVG document saved with an extension that makes every server send it as `text/html`.
+Three placeholders, two of which cannot be injected. Both failures come from a real static server rather than a mocked response: `missing.svg` is not in `public/`, and `markup.html` is a valid SVG document saved with an extension that makes every server send it as `text/html`. Vite answers a missing file with `index.html` and a 200 by default, so `vite.config.js` turns that off.
 
 ## What it shows
 
@@ -10,10 +10,6 @@ Three placeholders, two of which cannot be injected. Both failures come from a r
 - A failed injection leaves its placeholder in the document. Nothing is removed, so there is somewhere to put a fallback.
 
 See the [API docs](https://github.com/tanem/svg-injector#api) for the full callback semantics.
-
-## Under `npm run dev`
-
-Vite's dev server answers an unmatched path with `index.html` and a 200 rather than a 404, so the first case reports `Unable to parse SVG from response: missing.svg` there instead of `Unable to load SVG file: missing.svg`. Both are the same failure seen from different sides: the URL ends `.svg`, which skips the content-type check, so the HTML body is only rejected once it fails to parse as an SVG document. `npm run build && npm run preview` serves the 404 and gives the first message.
 
 ## Usage
 

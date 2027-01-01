@@ -67,7 +67,6 @@
     "npm-run-all2": "9.1.0",
     "prettier": "3.10.3",
     "publint": "0.3.25",
-    "serve": "14.2.8",
     "shx": "0.4.0",
     "size-limit": "14.3.0",
     "tsdown": "0.22.14",
@@ -89,12 +88,10 @@
     "package:publint": "publint",
     "postbuild": "run-s package:*",
     "size": "size-limit",
-    "test": "run-s check:* lint build size test:playwright build:examples test:examples:playwright",
+    "test": "run-s check:* lint build size test:playwright",
     "test:coverage": "run-s check:* lint build size test:playwright:coverage",
-    "test:examples": "run-s build build:examples test:examples:playwright",
-    "build:examples": "node scripts/build-examples.js",
-    "test:examples:playwright": "playwright test --config playwright.examples.config.ts",
     "test:playwright": "playwright test",
-    "test:playwright:coverage": "COVERAGE=1 playwright test"
+    "test:playwright:coverage": "COVERAGE=1 playwright test",
+    "verify": "node scripts/verify.mjs"
   }
 }
