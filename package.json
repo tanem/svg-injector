@@ -69,7 +69,7 @@
     "publint": "0.3.25",
     "shx": "0.4.0",
     "size-limit": "14.3.0",
-    "tsdown": "0.22.14",
+    "tsdown": "0.23.13",
     "typescript": "6.0.3",
     "typescript-eslint": "8.79.0"
   },
