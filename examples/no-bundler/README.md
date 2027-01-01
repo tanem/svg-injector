@@ -34,7 +34,7 @@ The import specifier is a URL, not a package name. A bare specifier such as `'@t
 
 ## Running it
 
-`npm run build` copies `index.html`, `svg.svg` and the library into `dist/`, and `npm start` serves that directory. There is no Vite config, unlike the other examples: Vite bundles every `<script type="module">` in `index.html`, so the built page would load a chunk instead of the module this example exists to demonstrate. A file copy is what a self-hosting consumer does anyway.
+`npm run build` copies `index.html`, `svg.svg` and the library into `dist/`, and `npm start` serves that directory. It is not a Vite app, unlike the other examples: Vite bundles every `<script type="module">` in `index.html`, so the built page would load a chunk instead of the module this example exists to demonstrate. A file copy is what a self-hosting consumer does anyway.
 
 Two details of that copy worth carrying into your own build:
 
