@@ -18,6 +18,11 @@ const examples = [
   'sprite-usage',
 ]
 
+// The examples have no committed lock file, and npm doesn't read the root .npmrc
+// from their directories, so the minimum release age has to be passed
+// explicitly. Keep it in step with .npmrc.
+const releaseAge = '--min-release-age=3'
+
 const run = (cmd, cwd) => {
   console.log(`  $ ${cmd}`)
   execSync(cmd, { cwd, stdio: 'inherit' })
@@ -54,8 +59,8 @@ for (const name of examples) {
     fs.rmSync(exampleDist, { recursive: true })
   }
 
-  run('npm install', exampleDir)
-  run(`npm install --no-save "${tarballPath}"`, exampleDir)
+  run(`npm install ${releaseAge}`, exampleDir)
+  run(`npm install --no-save ${releaseAge} "${tarballPath}"`, exampleDir)
   run('npm run build', exampleDir)
 
   console.log(`  Done.\n`)
