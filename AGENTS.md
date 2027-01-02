@@ -40,7 +40,7 @@ The consumer-facing ones are in `examples/sprite-usage/README.md`, `examples/dat
 
 ## Build & test
 
-`npm run test:playwright` is the development loop, run against a current `npm run build`: the suite loads the built IIFE bundle, so an unbuilt source change is not under test. `npm test` is the full gate for the library, and does not open the examples. Before opening a PR that touches `src/`, `examples/`, dependencies or the build, follow `.claude/skills/verify-svg-injector/SKILL.md`, which checks the packed build through them in a real browser.
+`npm run test:playwright` is the development loop, run against a current `npm run build`: the suite loads the built IIFE bundle, so an unbuilt source change is not under test. `npm test` is the full gate for the library, and does not open the examples. Before opening a PR that touches `src/`, `examples/`, dependencies or the build, follow `.agents/skills/verify-svg-injector/SKILL.md`, which checks the packed build through them in a real browser.
 
 Tests never reach the network: `test/playwright/test-utils.ts` routes `**/fixtures/**` to `test/fixtures/`. Use the lightest tool that can express the response:
 
